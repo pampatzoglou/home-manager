@@ -286,5 +286,5 @@ See [docs/recovery/MACOS_TROUBLESHOOTING.md](./recovery/MACOS_TROUBLESHOOTING.md
 
 ---
 
-> **Remember:** `--impure` is required for all `home-manager switch` commands in this flake!  
+> **Remember:** `--impure` is required for all `home-manager switch` commands in this flake!
 > **Tip:** Add `-b backup` to create backups of existing files before replacing them (recommended).

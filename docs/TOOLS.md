@@ -129,13 +129,11 @@ govuln                # govulncheck ./...
 
 ```bash
 devbox                # Portable dev environments
-devenv                # Nix-powered dev environments
 direnv                # Load .envrc automatically
 dotenv-cli            # Load .env files
 
 # Usage
 devbox init           # Initialize new devbox
-devenv init           # Initialize devenv
 direnv allow          # Enable direnv in directory
 ```
 
@@ -150,7 +148,6 @@ direnv allow          # Enable direnv in directory
 | **kubectl** | Kubernetes CLI | `k get pods` |
 | **helm** | Package manager | `helm install` |
 | **k9s** | Terminal UI | `k9s` |
-| **lens** | Desktop UI | GUI application |
 | **krew** | kubectl plugin manager | `kubectl krew install <plugin>` |
 
 ### Installed kubectl Plugins (via krew)
@@ -217,6 +214,24 @@ dcl                   # docker compose logs -f
 dps                   # docker ps
 lazydocker            # Docker TUI dashboard
 ```
+
+---
+
+### Containers (Podman + gVisor, macOS)
+
+Docker Desktop is replaced by a rootful podman machine (`modules/containers.nix`). A `docker`
+shim and `DOCKER_HOST` keep Docker-API tools (compose, skaffold, tilt, testcontainers) working;
+`KIND_EXPERIMENTAL_PROVIDER=podman` points kind at it.
+
+```bash
+podman run --rm -it alpine             # normal container (VM kernel, SELinux)
+podman-sandbox run --rm -it alpine     # same VM, gVisor user-space kernel
+docker compose up                      # via podman's Docker API
+podman machine stop|start              # the VM (a launchd watchdog restarts it)
+```
+
+`podman-sandbox` is for untrusted images and agent workloads. It can't run kind nodes or
+anything needing a real kernel (eBPF, privileged), and some syscall-heavy I/O is slower.
 
 ---
 

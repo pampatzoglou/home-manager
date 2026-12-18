@@ -22,7 +22,6 @@ graph TB
         core["`**Core Modules**
         packages.nix (7 categories)
         security.nix
-        git.nix
         gc.nix`"]
         shell["`**Shell Environment**
         zsh.nix
@@ -152,10 +151,6 @@ graph LR
         • GPG hardening
         • SSH configuration
         • Encryption policies`"]
-        git["`**git.nix**
-        • Manual config required
-        • Advanced features
-        • Global gitignore`"]
     end
 
     subgraph "💻 Development Environment"
@@ -298,8 +293,6 @@ graph TD
     Foundation packages`"] --> security["`🛡️ **security.nix**
     GPG, SSH, Direnv`"]
 
-    security --> git["`🔧 **git.nix**
-    Version control`"]
     security --> development["`💻 **Development**
     Helix, K8s`"]
 
@@ -362,4 +355,3 @@ graph TD
 - **Multi-User**: Easy to fork and customize
 - **Multi-System**: Support different architectures seamlessly
 - **Future-Proof**: Easy to adapt to new tools and requirements
-

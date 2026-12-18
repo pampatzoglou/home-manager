@@ -10,7 +10,7 @@
     devbox
     just
     go-task
-    devenv
+    devcontainer # Dev Containers CLI; drives podman via the `docker` shim
     python3
     cobra-cli
     lazygit
@@ -53,7 +53,7 @@
     # Formatters
     shfmt # Shell/Bash formatter
     black # Python formatter
-    nixfmt # Nix formatter
+    nixpkgs-fmt # Nix formatter (house style; CI runs nixpkgs-fmt --check)
 
     # Linters / diagnostics
     tflint
@@ -69,7 +69,6 @@
     # Disabled: depends on python-jose 3.5.0, marked insecure (CVE-2026-120459).
     # Re-enable once nixpkgs ships a fixed python-jose.
     # localstack
-    jetbrains.datagrip
     # jetbrains.goland
   ];
 }

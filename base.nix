@@ -13,8 +13,15 @@ in
 {
   # Core home-manager configuration - auto-detect username from environment
   home.username = username;
+  # Prefer $HOME so containers (root -> /root, devcontainer users) resolve correctly.
   home.homeDirectory =
-    if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${username}" else "/home/${username}";
+    let env_home = builtins.getEnv "HOME";
+    in if env_home != "" then
+      env_home
+    else if pkgs.stdenv.hostPlatform.isDarwin then
+      "/Users/${username}"
+    else
+      "/home/${username}";
   # Records which home-manager default behaviours apply — not a value to keep
   # in sync with nixpkgs. Bumped 25.05 -> 26.05 deliberately: the only gated
   # change that affects this config is Darwin app *copying* (>= 25.11) instead
@@ -47,7 +54,6 @@ in
     ./modules/packages.nix
     ./modules/zsh.nix
     ./modules/starship.nix
-    ./modules/git.nix
     ./modules/helix.nix
     ./modules/zed.nix
     ./modules/security.nix
@@ -55,5 +61,6 @@ in
     ./modules/kitty.nix
     ./modules/claude.nix
     ./modules/gc.nix
+    ./modules/containers.nix
   ];
 }

@@ -1,0 +1,43 @@
+# Version updates. devbox.lock and the pinned gVisor release have no Dependabot ecosystem;
+# .github/workflows/update.yaml covers those.
+version: 2
+
+updates:
+  # Action SHAs (pinned per house style; Dependabot rewrites SHA + version comment)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+    labels: [dependencies]
+
+  # flake.lock inputs (nixpkgs, home-manager) in one PR: home-manager follows nixpkgs
+  - package-ecosystem: nix
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      flake-inputs:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
+    labels: [dependencies]
+
+  # .pre-commit-config.yaml hook revisions
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      pre-commit:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
+    labels: [dependencies]

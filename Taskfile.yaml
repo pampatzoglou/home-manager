@@ -34,8 +34,13 @@ tasks:
       - nix run nixpkgs#deadnix -- *.nix modules/
       - nix run nixpkgs#nixpkgs-fmt -- --check *.nix modules/
 
+  eval:
+    desc: Evaluate the full home configuration without building (catches renamed/removed packages)
+    cmds:
+      - nix eval {{.FLAKE_FLAGS}} --raw '.#homeConfigurations.'"$USER"'.activationPackage.drvPath' > /dev/null
+
   build:
-    desc: Build configuration without switching (dry-run evaluation)
+    desc: Build configuration without switching
     cmds:
       - home-manager build --flake . {{.FLAKE_FLAGS}}
       - rm -f result
@@ -56,6 +61,7 @@ tasks:
     # to catch. `lint` runs nixpkgs-fmt --check instead. Run `task fmt` locally.
     cmds:
       - task: lint # deps: [validate]
+      - task: eval
       - task: scan
 
   clean:
@@ -75,9 +81,36 @@ tasks:
       - home-manager switch --flake . {{.FLAKE_FLAGS}} --show-trace
 
   update:
-    desc: Update all flake inputs
+    desc: Update flake inputs, devbox.lock and the pinned gVisor release
     cmds:
       - nix flake update
+      - devbox update
+      - task: update:gvisor
+
+  update:gvisor:
+    desc: Bump the pinned gVisor release in modules/containers.nix (verifies the published SHA-512)
+    cmds:
+      - |
+        set -eu
+        base=https://storage.googleapis.com/gvisor
+        file=modules/containers.nix
+        year=$(date -u +%Y)
+        latest=$(for y in "$year" "$((year - 1))"; do
+          curl -fsS "$base?prefix=releases/release/$y&delimiter=/"
+        done | grep -oE 'releases/release/[0-9]{8}/' | sort -u | tail -1 | cut -d/ -f3)
+        current=$(sed -nE 's/.*version = "([0-9]{8})";.*/\1/p' "$file")
+        [ -n "$latest" ] || { echo "could not determine latest gVisor release" >&2; exit 1; }
+        if [ "$latest" = "$current" ]; then echo "gVisor $current is current"; exit 0; fi
+        url="$base/releases/release/$latest/aarch64/gvisor.tar.bz2"
+        tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+        curl -fsSo "$tmp/gvisor.tar.bz2" "$url"
+        hex=$(curl -fsS "$url.sha512" | cut -d' ' -f1)
+        actual=$(nix hash file --type sha512 --base16 "$tmp/gvisor.tar.bz2")
+        [ "$hex" = "$actual" ] || { echo "gVisor $latest: checksum mismatch" >&2; exit 1; }
+        sri=$(nix hash convert --hash-algo sha512 --to sri "$hex")
+        sed -i.bak -E "s/(version = \")[0-9]{8}(\";)/\1$latest\2/; s#(hash = \")sha512-[^\"]*(\";)#\1$sri\2#" "$file"
+        rm -f "$file.bak"
+        echo "gVisor $current -> $latest"
 
   update:input:
     desc: Update a specific flake input (INPUT=nixpkgs)

@@ -1,9 +1,30 @@
-# Nix
+# Local-only files for this repo. Self-contained on purpose: CI runners and dev containers
+# don't have the host's global core.excludesFile.
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# --- Nix ---
 result
 result-*
 
-# Devbox
+# --- Tooling state ---
 .devbox/
-
-# direnv
 .direnv/
+.task/
+
+# --- Agents ---
+.claude/settings.local.*
+
+# --- Local secrets ---
+.env
+.env.*
+*.pem
+*.key

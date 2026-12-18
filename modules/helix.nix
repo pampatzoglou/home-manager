@@ -98,7 +98,7 @@
         name = "nix";
         language-servers = [ "nil" ];
         auto-format = true;
-        formatter.command = "nixfmt";
+        formatter.command = "nixpkgs-fmt"; # matches the repo CI check
         indent = {
           tab-width = 2;
           unit = "  ";
