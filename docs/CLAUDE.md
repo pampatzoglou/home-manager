@@ -148,7 +148,7 @@ git commit -m "docs: update Claude preferences"
 
 **Error:**
 ```
-error: flake 'git+file:///Users/pantelis/.config/home-manager' does not provide 
+error: flake 'git+file:///Users/pantelis/.config/home-manager' does not provide
 attribute 'packages.aarch64-darwin.homeConfigurations."pantelis".activationPackage'
 ```
 

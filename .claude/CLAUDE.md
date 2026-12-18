@@ -21,7 +21,6 @@ This is a Nix-based home-manager configuration for managing user environment dec
 ├── modules/              # Home-manager modules
 │   ├── packages.nix      # Package installations
 │   ├── zsh.nix          # Shell configuration
-│   ├── git.nix          # Git settings
 │   ├── helix.nix        # Helix editor config
 │   ├── kubernetes.nix   # K8s tools and aliases
 │   └── ...

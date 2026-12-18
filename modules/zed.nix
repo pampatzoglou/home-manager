@@ -14,14 +14,18 @@
       # Editor settings
       buffer_font_size = 14;
       ui_font_size = 14;
-      relative_line_numbers = true;
-      show_inline_completions = true;
+      relative_line_numbers = "enabled"; # enum since Zed 1.3x: enabled | disabled | wrapped
+      show_edit_predictions = true;
       format_on_save = "on";
       autosave = "off";
-      completion_trigger_length = 1;
 
       # Cursor settings
       cursor_blink = false;
+
+      # Dev containers run on podman (modules/containers.nix). Zed looks up `podman` on PATH.
+      # Classic builder: podman builds with buildah, not the docker buildx plugin.
+      use_podman = true;
+      dev_container_use_buildkit = false;
 
       # Terminal
       terminal = {
@@ -80,89 +84,8 @@
         "**/temp"
       ];
 
-      # ==============================================================================
-      # LANGUAGE SERVER CONFIGURATION
-      # Consolidated LSP settings - all language servers in one place
-      # Priority: helm-ls > yaml-language-server for Helm chart contexts
-      # ==============================================================================
-      lsp = {
-        # Helm (Kubernetes chart templating - priority over YAML in chart dirs)
-        helm-ls = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-
-        # Go
-        gopls = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-
-        # Terraform
-        terraform-ls = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-
-        # JSON
-        vscode-json-language-server = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-
-        # Bash
-        bash-language-server = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-
-        # Python
-        pyright = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-
-        # Markdown
-        marksman = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-
-        # YAML (lower priority than helm-ls for chart files)
-        yaml-language-server = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-
-        # Rust
-        rust-analyzer = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-
-        # Nix
-        nil = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-
-        # TOML
-        taplo = {
-          binary = {
-            path_lookup = true;
-          };
-        };
-      };
+      # Language servers: Zed uses a binary found on PATH by default (lsp.<name>.binary.
+      # ignore_system_version = false), so the Nix-installed servers need no per-server config.
 
       # ==============================================================================
       # LANGUAGE-SPECIFIC SETTINGS
@@ -207,8 +130,8 @@
           language_servers = [ "vscode-json-language-server" ];
         };
 
-        # Bash/Shell Scripts
-        Bash = {
+        # Bash/Shell Scripts (Zed's language name)
+        "Shell Script" = {
           tab_size = 2;
           format_on_save = "on";
           formatter = {
@@ -279,7 +202,7 @@
           format_on_save = "on";
           formatter = {
             external = {
-              command = "nixfmt";
+              command = "nixpkgs-fmt"; # matches the repo's CI check
               arguments = [ ];
             };
           };
@@ -290,12 +213,7 @@
         Rust = {
           tab_size = 4;
           format_on_save = "on";
-          formatter = {
-            external = {
-              command = "rustfmt";
-              arguments = [ ];
-            };
-          };
+          # Default formatter (rust-analyzer) runs the project's rustup-managed rustfmt
           language_servers = [ "rust-analyzer" ];
         };
 

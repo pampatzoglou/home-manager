@@ -168,7 +168,7 @@ shellAliases = {
 
 ### Infrastructure & Cloud
 
-- **Kubernetes**: kubectl, helm, k9s, lens, argocd, etc...
+- **Kubernetes**: kubectl, helm, k9s, argocd, etc...
 - **Cloud Providers**: AWS CLI, Azure CLI, Hcloud
 - **Infrastructure as Code**: Terraform, OpenTofu, Pulumi, etc...
 - **Container Tools**: Docker ecosystem, Skaffold, Kind, etc...
@@ -190,12 +190,12 @@ This configuration consists of the following active modules:
 | `packages/agentic.nix` | AI tooling | Packages for agentic/AI workflows |
 | `zsh.nix` | Shell environment | Aliases, functions, history settings |
 | `starship.nix` | Prompt design | Multi-language, Git, cloud integration |
-| `git.nix` | Version control | Security, aliases, global gitignore |
 | `helix.nix` | Text editor | LSP support, SRE language configuration |
 | `zed.nix` | Modern editor | LSP, format-on-save, Solarized Dark theme |
 | `security.nix` | Security configs | GPG, SSH, direnv with hardening |
 | `kitty.nix` | Terminal | Solarized Dark theme, fonts, keybindings |
 | `kubernetes.nix` | K8s configuration | Kubectl plugins, krew automation |
+| `containers.nix` | Containers (macOS) | Podman machine, `docker` shim, gVisor sandbox (`podman-sandbox`) |
 | `claude.nix` | AI assistant config | Personal preferences (skills come from plugins) |
 | `gc.nix` | Garbage collection | Automatic cleanup of old generations |
 

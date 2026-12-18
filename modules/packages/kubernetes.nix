@@ -19,7 +19,6 @@
     k9s
     kubeshark
     tilt
-    lens
     kubent
     kubesec
     testkube

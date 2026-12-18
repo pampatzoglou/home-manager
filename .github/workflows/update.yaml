@@ -1,0 +1,65 @@
+name: Weekly update
+
+# Updates what Dependabot can't: devbox.lock and the pinned gVisor release (a security
+# boundary). Dependabot (.github/dependabot.yaml) covers flake.lock, actions and pre-commit.
+# Note: PRs opened with GITHUB_TOKEN do not trigger the CI workflow — close and reopen the PR
+# (or run CI via workflow_dispatch) to get the audit check before merging.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    name: Update lockfiles
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+
+      - name: Setup Nix cache
+        uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
+
+      # devbox comes from nixpkgs, so no separate installer is needed
+      - name: Update devbox.lock
+        run: nix run nixpkgs#devbox -- update
+
+      - name: Update gVisor
+        run: nix run nixpkgs#go-task -- update:gvisor
+
+      # Fail before opening the PR if the update breaks evaluation (renamed/removed packages)
+      - name: Evaluate configuration
+        run: nix run nixpkgs#go-task -- eval
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: chore/weekly-update
+          delete-branch: true
+          add-paths: |
+            devbox.lock
+            modules/containers.nix
+          commit-message: "chore(deps): update devbox.lock and gVisor"
+          title: "chore(deps): weekly devbox and gVisor update"
+          body: |
+            Automated weekly update of `devbox.lock` and the pinned gVisor release.
+
+            Before merging: build locally with `task build`. If the go-task version in
+            `devbox.lock` moved, bump `setup-task`'s `version` in `.github/workflows/default.yaml`.
+          labels: dependencies
