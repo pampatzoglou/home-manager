@@ -16,11 +16,11 @@ let
   # mount, so the Mac never executes them. Bump `version` + hash together.
   gvisor = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "gvisor-bin";
-    version = "20261214";
+    version = "20261221";
     src = pkgs.fetchurl {
       url = "https://storage.googleapis.com/gvisor/releases/release/${version}/aarch64/gvisor.tar.bz2";
       # Matches the published gvisor.tar.bz2.sha512
-      hash = "sha512-Cvx3j4+5cCLbfeb4yr/4LC2eWIs2MBJmNPKy4MPz6X3HaZTuAV+tCj1hE4bqRF6f202E2vymNSjCmrvR/LbwnQ==";
+      hash = "sha512-+MLLjf0wUWJXfqMB2I0LPY85PrGeqeb4SbS/akP9nBAeLqbkf1y7hXyfZVDJBf5cEdgVzRTOfOiKWTJ+Lo6ppg==";
     };
     sourceRoot = ".";
     dontFixup = true; # Linux ELF binaries: nothing to patch on Darwin
