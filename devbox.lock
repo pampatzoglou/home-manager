@@ -2,12 +2,12 @@
   "lockfile_version": "1",
   "packages": {
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
-      "last_modified": "2026-12-17T07:46:21Z",
-      "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+      "last_modified": "2026-12-26T05:38:13Z",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493"
     },
     "go-task@latest": {
-      "last_modified": "2026-12-15T06:00:05Z",
-      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#go-task",
+      "last_modified": "2026-12-26T05:38:13Z",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#go-task",
       "source": "devbox-search",
       "version": "3.53.1",
       "systems": {
@@ -15,37 +15,37 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/qb21rklsjswbjsy4w3n49pi1sbqpw16f-go-task-3.53.1",
+              "path": "/nix/store/0kyx0v1xdx1nyhvr3fpmik3jqlfiyqvw-go-task-3.53.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/qb21rklsjswbjsy4w3n49pi1sbqpw16f-go-task-3.53.1"
+          "store_path": "/nix/store/0kyx0v1xdx1nyhvr3fpmik3jqlfiyqvw-go-task-3.53.1"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/glwr4zglanvrqkbc9jdw3vfzm44x5qkz-go-task-3.53.1",
+              "path": "/nix/store/6y7g24v6w1998gvqm23my05x77akcgsf-go-task-3.53.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/glwr4zglanvrqkbc9jdw3vfzm44x5qkz-go-task-3.53.1"
+          "store_path": "/nix/store/6y7g24v6w1998gvqm23my05x77akcgsf-go-task-3.53.1"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/cj27fdkwd2hl3jyh4pvvi9487wg8w9qy-go-task-3.53.1",
+              "path": "/nix/store/mihb4skmv6wqalnpgiyafwdlgp8vfnzv-go-task-3.53.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/cj27fdkwd2hl3jyh4pvvi9487wg8w9qy-go-task-3.53.1"
+          "store_path": "/nix/store/mihb4skmv6wqalnpgiyafwdlgp8vfnzv-go-task-3.53.1"
         }
       }
     },
     "pre-commit@latest": {
-      "last_modified": "2026-12-15T06:00:05Z",
-      "resolved": "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca#pre-commit",
+      "last_modified": "2026-12-26T05:38:13Z",
+      "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#pre-commit",
       "source": "devbox-search",
       "version": "4.7.0",
       "systems": {
@@ -53,43 +53,43 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/8vbljs1lrqhhkrz4a7wd71vwa6szilcj-pre-commit-4.7.0",
+              "path": "/nix/store/s3s93vlgdz76adh52pgn4fwmbzs1sa2l-pre-commit-4.7.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/3x1abnkyb0d4dj1cif457rkmqj25a0lk-pre-commit-4.7.0-dist"
+              "path": "/nix/store/kkk8hlfqiwd9k3vc19ffkiikg2si65xm-pre-commit-4.7.0-dist"
             }
           ],
-          "store_path": "/nix/store/8vbljs1lrqhhkrz4a7wd71vwa6szilcj-pre-commit-4.7.0"
+          "store_path": "/nix/store/s3s93vlgdz76adh52pgn4fwmbzs1sa2l-pre-commit-4.7.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/ddhhbqy7ayp13xlxqcgi7wq966i10v7w-pre-commit-4.7.0",
+              "path": "/nix/store/c1m1hwzrny6xyhh97jy20nvsfgsdap42-pre-commit-4.7.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/8xln0ngwb0mqdpx9nfna31jqi2v3ich6-pre-commit-4.7.0-dist"
+              "path": "/nix/store/68s90xpaqbla6j43gi3xinvcwwdgshyb-pre-commit-4.7.0-dist"
             }
           ],
-          "store_path": "/nix/store/ddhhbqy7ayp13xlxqcgi7wq966i10v7w-pre-commit-4.7.0"
+          "store_path": "/nix/store/c1m1hwzrny6xyhh97jy20nvsfgsdap42-pre-commit-4.7.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/r8hp7m5f272f2nrzk6q77gdp7d22512z-pre-commit-4.7.0",
+              "path": "/nix/store/fj9l2wzci4d5a4dgzncdknjay7bcsbh9-pre-commit-4.7.0",
               "default": true
             },
             {
               "name": "dist",
-              "path": "/nix/store/bd2jvlzrp8bzd294zccmf01hq8mz15gv-pre-commit-4.7.0-dist"
+              "path": "/nix/store/pcgc7pkcbaqc99psc2x7yqknzxb198if-pre-commit-4.7.0-dist"
             }
           ],
-          "store_path": "/nix/store/r8hp7m5f272f2nrzk6q77gdp7d22512z-pre-commit-4.7.0"
+          "store_path": "/nix/store/fj9l2wzci4d5a4dgzncdknjay7bcsbh9-pre-commit-4.7.0"
         }
       }
     }
